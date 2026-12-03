@@ -1,0 +1,41 @@
+name: Bug report
+description: Report behavior that differs from what you expected.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample data only. Omit personal information, private records and secrets. Report sensitive concerns privately.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What were you trying to do and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: User Impact
+      description: Who is affected and what task is blocked or harder?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected Outcome
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: List the steps, version and environment. Include a minimal example or sanitized output. Say if it is intermittent.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What steps would confirm the fix and rule out a regression?
+    validations:
+      required: true

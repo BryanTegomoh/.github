@@ -1,0 +1,41 @@
+name: Documentation correction
+description: Flag inaccurate, missing or confusing guidance.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample data only. Omit personal information, private records and secrets. Report sensitive concerns privately.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Name the page or file and the passage that needs attention.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: User Impact
+      description: Who is affected and what task is blocked or harder?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected Outcome
+      description: What should the reader understand or be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Give the source or example that supports the correction. Identify anything still uncertain.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How can another reader verify the corrected guidance?
+    validations:
+      required: true

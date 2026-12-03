@@ -1,0 +1,41 @@
+name: Feature request
+description: Describe a task that the current workflow cannot handle.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample data only. Omit personal information, private records and secrets. Report sensitive concerns privately.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Where does the current workflow fall short?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: User Impact
+      description: Who is affected and what task is blocked or harder?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected Outcome
+      description: What should someone be able to do? Mention any workaround or alternative.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Give an example of the need or a relevant reference. Identify any assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Describe a concrete success case and any important limits.
+    validations:
+      required: true
