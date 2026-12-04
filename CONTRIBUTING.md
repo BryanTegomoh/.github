@@ -21,3 +21,26 @@ Use the [pull request template](.github/pull_request_template.md) for every subm
 For a visual change, capture the same task at the same size with the same sample data. Show annotated copies first, then the unmarked originals. Use descriptive alt text. If a capture is unavailable or private, explain the gap and compare observable behavior in text. For other changes, explain what differs in the first table and give the corresponding input, output or behavior in the second.
 
 Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. Reviewers still need to evaluate the evidence.
+
+## Closing issues and pull requests
+
+Leave a short explanation in the conversation before closing an issue or pull request, or merging a pull request. This applies to maintainers and automation. A status change, label or link alone leaves the reader guessing.
+
+- **Issue resolved.** Say what changed and how you confirmed it. Link the fix when useful.
+- **Issue closed for another reason.** Explain the decision. For a duplicate, link the original and say what overlaps. If the problem could not be reproduced, say what you tried and what evidence would justify reopening.
+- **Pull request closed without merging.** Explain why the change is unnecessary, unsuitable or superseded. Point to the replacement or remaining work when there is one.
+- **Pull request merged.** Explain why the chosen change addresses the problem and which checks support it. Mention material limits or follow-up. Distinguish merging from release.
+
+Check linked issues before enabling automatic merge or using a closing keyword. Leave a reason on each issue that will close. If a merge is still pending, say so. When reopening and closing again, explain the new decision. Confirm that the explanation is visible on the correct item and that its final status matches the decision.
+
+Write for someone who did not follow the discussion. Keep personal data, internal context, private links and sensitive technical details out of public comments. Use only evidence you can substantiate. If the details belong in a private channel, give a safe public explanation.
+
+Examples
+
+> Closing because the original report in #12 covers the same blank export. I added the reproduction steps there.
+
+> Closing because #24 replaces this approach and also handles empty input. The remaining edge case is tracked there.
+
+> Merging because the export now retains the header on empty input. The regression test failed before the change and passed afterward.
+
+Use `python3 check.py decision < comment.md` to catch empty or status-only explanations. The check cannot establish accuracy or whether the comment is safe to publish.

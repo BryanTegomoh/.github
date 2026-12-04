@@ -29,3 +29,5 @@
 | Before | After |
 | --- | --- |
 | <!-- Original --> | <!-- Updated --> |
+
+<!-- Before merging or closing, explain the decision in the conversation and on any issues that will close. See CONTRIBUTING.md. -->

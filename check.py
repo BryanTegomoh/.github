@@ -1,4 +1,4 @@
-"""Check a rendered issue or pull request body on standard input."""
+"""Check an issue, pull request or decision comment on standard input."""
 
 import argparse
 import re
@@ -46,8 +46,23 @@ def comparison(text: str) -> bool:
 
 
 def validate(kind: str, body: str) -> None:
+    if kind == "decision":
+        explanation = re.sub(r"<!--.*?(?:-->|\Z)", "", body, flags=re.S)
+        explanation = re.sub(r"(?m)^\s*>.*$", "", explanation)
+        explanation = re.sub(r"(?i)https?://\S+|(?:[\w.-]+/[\w.-]+)?#\d+", "", explanation)
+        words = re.findall(r"[^\W\d_]+", explanation.casefold())
+        status = {"close", "closed", "closing", "merge", "merged", "merging",
+                  "issue", "pr", "pull", "request", "this", "the", "as", "because",
+                  "completed", "complete", "duplicate", "done", "fixed", "resolved",
+                  "not", "planned", "stale", "superseded", "by", "of", "tbd", "todo",
+                  "reason", "no", "longer", "needed", "thanks", "lgtm", "see",
+                  "it", "is", "has", "been", "now", "was", "already", "for", "a",
+                  "an", "to", "in", "that", "response", "applicable", "n", "na"}
+        if not filled(explanation) or len(set(words) - status) < 2:
+            raise ValueError("Explain why this item should close or merge")
+        return
     if kind not in ("pr", "issue"):
-        raise ValueError("Expected pr or issue")
+        raise ValueError("Expected pr, issue or decision")
     text = visible(body)
     headings = list(re.finditer(r"^(#{1,6})[ \t]+(.+?)\s*$", text, flags=re.M))
     names = PR if kind == "pr" else ISSUE
@@ -70,7 +85,7 @@ def validate(kind: str, body: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("pr", "issue"))
+    parser.add_argument("kind", choices=("pr", "issue", "decision"))
     try:
         validate(parser.parse_args().kind, sys.stdin.read())
     except ValueError as error:
