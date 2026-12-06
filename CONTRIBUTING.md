@@ -12,7 +12,7 @@ Use the bug, feature or documentation form. For submissions by command line or A
 - **Evidence** gives reproduction steps, an example or a source. State what is unknown.
 - **Acceptance Criteria** gives a check another person can perform.
 
-Keep project-specific fields and review requirements. Describe proposed behavior as a proposal.
+Keep project-specific fields and evidence requirements. Describe proposed behavior as a proposal.
 
 ## Pull requests
 
@@ -20,7 +20,9 @@ Use the [pull request template](.github/pull_request_template.md) for every subm
 
 For a visual change, capture the same task at the same size with the same sample data. Show annotated copies first, then the unmarked originals. Use descriptive alt text. If a capture is unavailable or private, explain the gap and compare observable behavior in text. For other changes, explain what differs in the first table and give the corresponding input, output or behavior in the second.
 
-Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. Reviewers still need to evaluate the evidence.
+Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. The author checks the final diff against the intended behavior, runs the required tests and reports any gaps.
+
+Independent code review is optional for all changes, including high-risk changes. No second reviewer, model or review receipt is required unless explicitly requested for that change. Required CI, privacy controls and separate release or domain approvals still apply.
 
 ## Closing issues and pull requests
 
