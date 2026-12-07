@@ -20,7 +20,18 @@ Use the [pull request template](.github/pull_request_template.md) for every subm
 
 For a visual change, capture the same task at the same size with the same sample data. Show annotated copies first, then the unmarked originals. Use descriptive alt text. If a capture is unavailable or private, explain the gap and compare observable behavior in text. For other changes, explain what differs in the first table and give the corresponding input, output or behavior in the second.
 
-Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. The author checks the final diff against the intended behavior, runs the required tests and reports any gaps.
+Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. The author checks the final diff against the intended result and reports any gaps.
+
+### Match verification to the change
+
+For every current and future project, choose the smallest check that can catch a plausible error. Never require automated tests, builds, device runs or a full suite for every edit. Do not add blanket requirements to new projects, templates or workflows.
+
+- Read a typo or copy correction in context.
+- For an isolated color change, inspect the affected control and its contrast. Check other states only if they changed.
+- For a factual correction, compare the revised claim with its primary source. Check any affected calculation or downstream use.
+- For changed behavior, exercise the affected path and relevant failure cases. Expand coverage for shared dependencies, sensitive operations and releases in proportion to their impact.
+
+A short description of the observation is enough for a small edit. Do not manufacture test runs, rerun equivalent checks or wait on unrelated optional jobs. Honor required CI, applicable safety and release controls, and explicit instructions. Revisit production requirements when exposure warrants it.
 
 Independent code review is optional for all changes, including high-risk changes. No second reviewer, model or review receipt is required unless explicitly requested for that change. Required CI, privacy controls and separate release or domain approvals still apply.
 

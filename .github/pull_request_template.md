@@ -12,7 +12,7 @@
 
 ## Evidence
 
-<!-- What did you run, where, and what happened? Include a failure case, limitations and anything still untested. Keep private data out. -->
+<!-- What did you check and observe? A diff, visual check or source comparison can be enough. Include relevant failure cases and gaps. Keep private data out. -->
 
 ### Annotated comparison
 
