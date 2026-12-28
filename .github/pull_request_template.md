@@ -12,7 +12,7 @@
 
 ## Evidence
 
-<!-- What did you check and observe? A diff, visual check or source comparison can be enough. Include relevant failure cases and gaps. Keep private data out. -->
+<!-- What did you observe, including failures? Keep small checks brief. For product changes, see “Verify a product handoff” in CONTRIBUTING.md. Give the tested commit, live result and any pending check with its owner. Omit private details. -->
 
 ### Annotated comparison
 

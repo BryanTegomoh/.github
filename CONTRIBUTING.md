@@ -18,7 +18,7 @@ Keep project-specific fields and evidence requirements. Describe proposed behavi
 
 Use the [pull request template](.github/pull_request_template.md) for every submission, including drafts and automated changes. Explain the problem, impact and decision before presenting evidence. Attribute reported results and distinguish them from checks you ran.
 
-For a visual change, capture the same task at the same size with the same sample data. Show annotated copies first, then the unmarked originals. Use descriptive alt text. If a capture is unavailable or private, explain the gap and compare observable behavior in text. For other changes, explain what differs in the first table and give the corresponding input, output or behavior in the second.
+For a visual change, capture the same task at the same size with the same fictional data. Show annotated copies first, then the unmarked originals. Use descriptive alt text. If a capture is unavailable or private, explain the gap and compare observable behavior in text. For other changes, explain what differs in the first table and give the corresponding input, output or behavior in the second.
 
 Check the final Markdown before submission with `python3 check.py pr < body.md` or `python3 check.py issue < body.md` from this repository. Read the submitted body back and check it again after edits. The check verifies structure. The author checks the final diff against the intended result and reports any gaps.
 
@@ -34,6 +34,16 @@ For every current and future project, choose the smallest check that can catch a
 A short description of the observation is enough for a small edit. Do not manufacture test runs, rerun equivalent checks or wait on unrelated optional jobs. Honor required CI, applicable safety and release controls, and explicit instructions. Revisit production requirements when exposure warrants it.
 
 Independent code review is optional for all changes, including high-risk changes. No second reviewer, model or review receipt is required unless explicitly requested for that change. Required CI, privacy controls and separate release or domain approvals still apply.
+
+### Verify a product handoff
+
+Before filing and again at handoff, compare the reference, latest default branch, related work and live release. Preserve newer behavior, explain intentional differences and flag conflicts. Label demos and evidence-only changes separately.
+
+Trace each task from the reference to the implementing pull request or its replacement. Test the exact commit in a clean session. Use the intended workflow, its actual permissions and storage, and isolated fictional records. Compare views with their source. Reopen saved changes in a fresh session and test a relevant failure.
+
+Report checks, merge, deployment and live results separately. Confirm the serving revision and repeat the task as the intended user, signed in where applicable. Use only authorized test records. Name each blocker, owner and next action without sharing private links.
+
+Custom templates can link this section under Evidence. Each project keeps its review, merge and release rules.
 
 ## Closing issues and pull requests
 
